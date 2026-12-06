@@ -11,7 +11,7 @@
     "hooks"
   ],
   "license": "MIT",
-  "main": "dist/statezero-react-hooks.js",
+  "main": "dist/statezero-react-hooks.cjs",
   "module": "dist/statezero-react-hooks.esm.js",
   "browser": "./dist/statezero-react-hooks.js",
   "types": "dist/index.d.ts",
@@ -19,7 +19,7 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/statezero-react-hooks.esm.js",
-      "require": "./dist/statezero-react-hooks.js"
+      "require": "./dist/statezero-react-hooks.cjs"
     },
     "./src": {
       "import": "./src/index.js"
@@ -78,6 +78,7 @@
     "prepublishOnly": "npm run test && npm run build:production",
     "size": "size-limit",
     "test": "jest",
+    "test:package": "node test/package.mjs",
     "test:watch": "jest --watch"
   },
   "//": "WORKAROUND: https://github.com/advisories/GHSA-g3hv-75wg-m249. Remove when upstream dependency ranges require patched minimatch versions.",

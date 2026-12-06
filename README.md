@@ -14,12 +14,18 @@ Install from [npm](https://www.npmjs.com/package/statezero-react-hooks).
 npm install react statezero statezero-react-hooks --save
 ```
 
-statezero-react-hooks is packaged as both ESM and UMD bundles:
+statezero-react-hooks provides ES module, CommonJS, and browser global entry points.
 
 ### ES6 Module (Recommended)
 
 ```javascript
 import { useStatezero, useStatezeroPath } from "statezero-react-hooks";
+```
+
+### CommonJS
+
+```javascript
+const { useStatezero, useStatezeroPath } = require("statezero-react-hooks");
 ```
 
 ### ES6 Module from Source
@@ -150,9 +156,9 @@ String path selectors (e.g., `"user.name"`) don't have this issue since strings 
 
 Use `make check` for the complete automation gate with stock Node.js and ShellCheck
 images. It does not build a project image.
-It runs formatting, Markdown, lint, Jest, development and production builds, and bundle size limits.
+It checks formatting, Markdown and lint rules, runs Jest, builds the bundles, checks their size, and verifies the packed npm entry points.
 
-Optional `make build` runs the build checks and exports `dist/statezero-react-hooks.esm.js` and `dist/statezero-react-hooks.js`.
+Optional `make build` runs the build checks and exports `dist/` with the ES module, CommonJS bridge, browser bundle, and type declarations.
 Other checks keep generated files in disposable scratch.
 
 Native npm commands run locally and do not delegate to Make. Select the Node.js

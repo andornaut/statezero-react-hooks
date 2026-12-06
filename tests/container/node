@@ -23,7 +23,10 @@ test)
 build)
     npm run build
     npm run build:production
-    exec npm run size
+    npm run size
+    mkdir -p /scratch/package
+    tarball=$(npm pack --ignore-scripts --pack-destination /scratch/package --silent)
+    exec npm run test:package -- "/scratch/package/${tarball}"
     ;;
 esac
 )
@@ -33,9 +36,7 @@ else
     run_task "$action"
 fi
 if [ "$action" = build ] && [ -d /outputs ]; then
-    mkdir -p /outputs/dist
-    cp -R dist/statezero-react-hooks.esm.js /outputs/dist/
-    mkdir -p /outputs/dist
-    cp -R dist/statezero-react-hooks.js /outputs/dist/
+    cp -R dist /outputs/
+    cp /scratch/package/*.tgz /outputs/
     find /outputs -mindepth 1 -type d -exec chmod a+rwx {} +
 fi
