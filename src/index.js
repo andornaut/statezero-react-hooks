@@ -1,16 +1,51 @@
-import { useEffect, useState } from "react";
+import React from "react";
 import { getState, setState, subscribe, unsubscribe } from "statezero";
+import { useSyncExternalStore } from "use-sync-external-store/shim";
 
-export const useStatezero = (selector, isSync = false) => {
-  const initialState = getState(selector);
-  const [value, setValue] = useState(initialState);
-  useEffect(() => {
-    const subscription = subscribe(setValue, selector, isSync);
+const createSelectionStore = (selector, isSync) => {
+  let root;
+  let selection;
+  let subscribed = false;
+
+  const getSnapshot = () => {
+    // Before subscribing, read the latest selection. Once subscribed, Statezero
+    // supplies selections at the requested notification cadence.
+    if (!subscribed) {
+      const current = getState();
+      if (current !== root) {
+        selection = getState(selector);
+        root = current;
+      }
+    }
+    return selection;
+  };
+
+  const subscribeToSelection = (notify) => {
+    getSnapshot();
+    const subscription = subscribe(
+      (next) => {
+        selection = next;
+        notify();
+      },
+      selector,
+      isSync,
+    );
+    subscribed = true;
     return () => {
+      subscribed = false;
       unsubscribe(subscription);
     };
-  }, [selector, isSync]);
-  return value;
+  };
+
+  return { getSnapshot, subscribeToSelection };
+};
+
+export const useStatezero = (selector, isSync = false) => {
+  const { getSnapshot, subscribeToSelection } = React.useMemo(
+    () => createSelectionStore(selector, isSync),
+    [selector, isSync],
+  );
+  return useSyncExternalStore(subscribeToSelection, getSnapshot, getSnapshot);
 };
 
 export const useStatezeroPath = (path, isSync = false) => {

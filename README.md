@@ -41,6 +41,8 @@ This gives your bundler complete control over transpilation and tree-shaking.
 
 ### Browser Global
 
+The browser bundle expects React and Statezero as globals. Load a React build that exposes `window.React` before these scripts.
+
 ```html
 <script src="./node_modules/statezero/dist/statezero.js"></script>
 <script src="./node_modules/statezero-react-hooks/dist/statezero-react-hooks.js"></script>
@@ -113,7 +115,7 @@ const [value, setValue] = useStatezeroPathSync("path.to.value");
 
 ### Selector Stability
 
-When using function or array selectors, define them outside the component or memoize them to avoid resubscribing on every render:
+A changed selector reads its current value on render. Define function or array selectors outside the component or memoize them when possible to avoid resubscribing on every render:
 
 ```javascript
 // Good: selector defined outside component

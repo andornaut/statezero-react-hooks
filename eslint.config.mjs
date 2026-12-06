@@ -9,7 +9,7 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["*.config.js"],
+    files: ["*.config.js", "jest-esbuild.cjs", "scripts/browser/*.cjs"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: {

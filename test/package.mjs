@@ -12,7 +12,7 @@ try {
     [
       process.env.npm_execpath,
       "install",
-      "--offline",
+      "--prefer-offline",
       "--legacy-peer-deps",
       "--ignore-scripts",
       "--no-audit",
@@ -35,16 +35,26 @@ try {
       "--eval",
       `
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { createContext, runInContext } from "node:vm";
 import * as hooks from "statezero-react-hooks";
 import * as sources from "statezero-react-hooks/src";
 const require = createRequire(import.meta.url);
 const commonjs = require("statezero-react-hooks");
+const browser = createContext({ React: require("react"), setTimeout });
+browser.window = browser;
+for (const peer of ["statezero", "statezero-react-hooks"]) {
+  const browserBundle = join(dirname(require.resolve(peer)), peer + ".js");
+  runInContext(readFileSync(browserBundle, "utf8"), browser, { filename: browserBundle });
+}
 assert.match(require.resolve("statezero-react-hooks"), /statezero-react-hooks[.]cjs$/);
 for (const name of ["useStatezero", "useStatezeroPath", "useStatezeroPathSync", "useStatezeroSync"]) {
   assert.equal(typeof hooks[name], "function", name);
   assert.equal(typeof sources[name], "function", name);
   assert.equal(commonjs[name], hooks[name], name);
+  assert.equal(typeof browser.statezeroReactHooks[name], "function", name);
 }
 `,
     ],

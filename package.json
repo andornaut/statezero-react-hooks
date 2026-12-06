@@ -45,9 +45,10 @@
     "react": ">=16.8.0",
     "statezero": ">=0.9.0"
   },
+  "dependencies": {
+    "use-sync-external-store": "^1.7.0"
+  },
   "devDependencies": {
-    "@babel/core": "^8.0.1",
-    "@babel/preset-env": "^8.0.2",
     "@eslint/js": "^10.0.1",
     "@size-limit/preset-small-lib": "^14.0.1",
     "@testing-library/react": "^16.3.3",
@@ -71,7 +72,7 @@
     "build": "npm run build:esm && npm run build:umd",
     "build:esm": "esbuild src/index.js --bundle --format=esm --packages=external --outfile=dist/statezero-react-hooks.esm.js",
     "build:production": "npm run build:esm -- --minify && npm run build:umd -- --minify",
-    "build:umd": "esbuild src/index.js --bundle --format=iife --global-name=statezeroReactHooks --external:react --external:statezero --outfile=dist/statezero-react-hooks.js",
+    "build:umd": "esbuild src/index.js --bundle --format=iife --global-name=statezeroReactHooks --alias:react=./scripts/browser/react.cjs --alias:statezero=./scripts/browser/statezero.cjs --outfile=dist/statezero-react-hooks.js",
     "format": "prettier --write . && eslint --fix .",
     "lint": "prettier --check . && eslint --max-warnings 0 . && markdownlint-cli2",
     "prepare": "husky",
